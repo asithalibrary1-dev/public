@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>පොත් කවුළුව</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE8;
+      --text-primary: #141B2D;
+      --text-secondary: #4A5568;
+      --text-muted: #6E7A8A;
+      --accent-primary: #1E3A8A;
+      --accent-hover: #172E6E;
+      --accent-soft: #EEF2FF;
+      --gold: #B48A2A;
+      --gold-soft: #FDF8EC;
+      --success: #0F766E;
+      --success-soft: #F0FDFA;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --border: #E5DEC9;
+      --border-strong: #D3C8AE;
+      --shadow-sm: 0 2px 8px rgba(20, 27, 45, 0.05);
+      --shadow-md: 0 10px 25px rgba(20, 27, 45, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    header.site-header {
+      background: linear-gradient(135deg, #132347 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 24px 0 32px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .credit-line {
+      font-size: 0.86rem;
+      color: #FDE68A;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      gap: 4px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-btn.active {
+      background: #FFFFFF;
+      color: var(--accent-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-block {
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+
+    .site-title {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    .site-subtitle {
+      font-size: 1.05rem;
+      color: #E2E8F0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Main Content */
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Search & Filter Controls */
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--bg-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #EAE4D9;
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: #7C5A11;
+      border-color: #E5C878;
+    }
+
+    .btn-gold:hover {
+      background: #F9EFC7;
+    }
+
+    .btn-whatsapp {
+      background: #15803D;
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background: #166534;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #FECACA;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .gps-status {
+      font-size: 0.88rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Prompt state before search */
+    .prompt-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .prompt-box h3 {
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    /* Results */
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .results-count {
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .book-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-subject {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .badge-avail {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-out {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-dist {
+      background: var(--gold-soft);
+      color: #7C5A11;
+    }
+
+    .book-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .book-author {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .book-meta {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      background: var(--bg-canvas);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bg-subtle);
+    }
+
+    .book-meta div {
+      margin-bottom: 3px;
+    }
+
+    .book-meta div:last-child {
+      margin-bottom: 0;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Admin View */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .notice {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .notice.ok {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #99F6E4;
+    }
+
+    .notice.err {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+
+    /* Footer / Reader Address */
+    footer.site-footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-strong);
+      padding: 24px 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cat-group {
+      margin-bottom: 14px;
+    }
+
+    .cat-heading {
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .subj-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 6px;
+    }
+
+    .subj-chip {
+      text-align: left;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .subj-chip:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 900px) {
+      .filter-grid,
+      .stats-grid,
+      .admin-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .filter-grid,
+      .stats-grid,
+      .admin-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-bar">
+        <div class="credit-line">
+          සැකසුම: කේ.එම්. අසිත සඳරුවන් ජයසුරිය — අධ්‍යක්ෂ, ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය
+        </div>
+        <div class="view-switcher" role="tablist" aria-label="දර්ශන තේරීම">
+          <button type="button" class="view-btn active" id="tabReader" onclick="switchView('reader')">පාඨක දර්ශනය</button>
+          <button type="button" class="view-btn" id="tabAdmin" onclick="switchView('admin')">ඇඩ්මින් දර්ශනය</button>
+        </div>
+      </div>
+      <div class="hero-block">
+        <h1 class="site-title">පොත් කවුළුව</h1>
+        <p class="site-subtitle">දිවයින පුරා පුස්තකාල අතුරින් ඔබට අවශ්‍ය පොත් සැණකින් තෝරා ගන්න.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- READER VIEW -->
+    <section id="readerView">
+      <div class="card">
+        <h2 class="section-title">පොත් සෙවීම සහ පෙරීම</h2>
+
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="පොතේ නම, කතුවරයා හෝ පුස්තකාලය ටයිප් කරන්න..."
+            oninput="handleSearchTrigger()"
+          />
+          <button type="button" class="btn btn-primary" onclick="handleSearchTrigger()">පොත් සොයන්න</button>
+          <button type="button" class="btn btn-secondary" onclick="resetFilters()">පිරිසිදු කරන්න</button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="provinceSelect">පළාත (පළාත් 9)</label>
+            <select id="provinceSelect" onchange="handleProvinceChange()">
+              <option value="">සියලුම පළාත්</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="districtSelect">දිස්ත්‍රික්කය (දිස්ත්‍රික්ක 25)</label>
+            <select id="districtSelect" onchange="handleSearchTrigger()">
+              <option value="">සියලුම දිස්ත්‍රික්ක</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="subjectSelect">විෂය වර්ගීකරණය (1 – 69)</label>
+            <select id="subjectSelect" onchange="handleSearchTrigger()">
+              <option value="">සියලුම විෂයයන් (1–69)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="statusSelect">ලබා ගත හැකි තත්ත්වය</label>
+            <select id="statusSelect" onchange="handleSearchTrigger()">
+              <option value="">සියල්ල</option>
+              <option value="Available">ලබා ගත හැක</option>
+              <option value="Checked Out">බැහැර දී ඇත</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-gold" onclick="findNearestLibraries()">📍 ළඟම පුස්තකාල සොයන්න (GPS)</button>
+            <button type="button" class="btn btn-secondary" onclick="openSubjectModal()">📚 විෂය නාමාවලිය (1–69)</button>
+            <span id="gpsStatus" class="gps-status"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsContainer">
+        <div class="prompt-box" id="initialPrompt">
+          <h3>ප්‍රතිඵල බැලීමට සෙවුමක් හෝ පෙරහනක් යොදන්න</h3>
+          <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය හෝ 1–69 විෂය වර්ගීකරණයක් තෝරා සොයන්න.</p>
+        </div>
+        <div id="activeResults" style="display:none;">
+          <div class="results-meta">
+            <div class="results-count" id="resultsCountText"></div>
+          </div>
+          <div class="books-grid" id="booksGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="adminView" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotalBooks">0</div>
+          <div class="stat-label">මුළු පොත් වාර්තා</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statAvailBooks">0</div>
+          <div class="stat-label">ලබා ගත හැකි පොත්</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statLibraries">0</div>
+          <div class="stat-label">සම්බන්ධ පුස්තකාල</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">69</div>
+          <div class="stat-label">විෂය වර්ගීකරණ (කාණ්ඩ 6)</div>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Bulk CSV / Excel Upload -->
+        <div class="card">
+          <h2 class="section-title">CSV / Excel පොත් දත්ත එකවර ඇතුළත් කිරීම</h2>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:12px;">
+            තීරු: <code>title, author, subject_no, province, district, library, rack, status</code>
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <button type="button" class="btn btn-secondary" onclick="downloadCsvTemplate()">⬇ CSV Template බාගත කරන්න</button>
+            <button type="button" class="btn btn-danger-soft" onclick="resetDefaultBooks()">පෙරනිමි දත්ත ප්‍රතිසාධනය</button>
+          </div>
+          <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="handleCsvUpload(event)" />
+          <div id="adminNotice" class="notice"></div>
+        </div>
+
+        <!-- Single Book Entry -->
+        <div class="card">
+          <h2 class="section-title">තනි පොතක් ඇතුළත් කිරීම</h2>
+          <form id="addBookForm" onsubmit="handleAddSingleBook(event)" class="form-grid">
+            <div class="form-full">
+              <label style="font-size:0.84rem; font-weight:600;">පොතේ නම *</label>
+              <input type="text" id="bTitle" required placeholder="උදා: මඩොල් දූව" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:600;">කතුවරයා *</label>
+              <input type="text" id="bAuthor" required placeholder="උදා: මාර්ටින් වික්‍රමසිංහ" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:600;">විෂය අංකය (1–69) *</label>
+              <input type="number" id="bSubject" min="1" max="69" required value="42" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:600;">පළාත *</label>
+              <select id="bProvince" required onchange="syncAdminDistricts()"></select>
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:600;">දිස්ත්‍රික්කය *</label>
+              <select id="bDistrict" required></select>
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:600;">පුස්තකාලය *</label>
+              <input type="text" id="bLibrary" required placeholder="උදා: බදුල්ල මහජන පුස්තකාලය" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem; font-weight:600;">රාක්කය *</label>
+              <input type="text" id="bRack" required placeholder="උදා: A-04 රාක්කය" />
+            </div>
+            <div class="form-full">
+              <label style="font-size:0.84rem; font-weight:600;">තත්ත්වය</label>
+              <select id="bStatus">
+                <option value="Available">ලබා ගත හැක (Available)</option>
+                <option value="Checked Out">බැහැර දී ඇත (Checked Out)</option>
+              </select>
+            </div>
+            <div class="form-full">
+              <button type="submit" class="btn btn-primary" style="width:100%;">+ පොත ඇතුළත් කරන්න</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">පවතින පොත් ලැයිස්තුව (කළමනාකරණය)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>පොතේ නම</th>
+                <th>කතුවරයා</th>
+                <th>විෂය</th>
+                <th>දිස්ත්‍රික්කය</th>
+                <th>පුස්තකාලය / රාක්කය</th>
+                <th>තත්ත්වය</th>
+                <th>ක්‍රියා</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reader Address & WhatsApp Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>පොත් කවුළුව — සම්බන්ධතා හා ලිපිනය</strong><br />
+        ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය, බදුල්ල, ශ්‍රී ලංකාව
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span>දුරකථන / WhatsApp: <strong>0771264606</strong></span>
+        <a class="btn btn-whatsapp" href="https://wa.me/94771264606?text=%E0%B6%B4%E0%B7%9C%E0%B6%AD%E0%B7%8A%20%E0%B6%9A%E0%B7%80%E0%B7%94%E0%B7%85%E0%B7%94%E0%B7%80%20%E0%B7%84%E0%B6%BB%E0%B7%84%E0%B7%8F%20%E0%B7%80%E0%B6%B8%E0%B7%83%E0%B6%B1%E0%B7%8A%E0%B6%B1%E0%B7%99%E0%B6%B8%E0%B7%92" target="_blank" rel="noopener">WhatsApp මගින් සම්බන්ධ වන්න</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subject Classification Modal (1 - 69) -->
+  <div class="modal-backdrop" id="subjectModal" onclick="closeSubjectModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>විෂය වර්ගීකරණ නාමාවලිය (1 – 69)</h3>
+        <button type="button" class="close-btn" onclick="document.getElementById('subjectModal').classList.remove('open')">✕</button>
+      </div>
+      <div id="subjectModalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROVINCES_DISTRICTS = {
+      "බස්නාහිර පළාත": ["කොළඹ", "ගම්පහ", "කළුතර"],
+      "මධ්‍යම පළාත": ["මහනුවර", "මාතලේ", "නුවරඑළිය"],
+      "දකුණු පළාත": ["ගාල්ල", "මාතර", "හම්බන්තොට"],
+      "උතුරු පළාත": ["යාපනය", "කිලිනොච්චි", "මන්නාරම", "වවුනියාව", "මුලතිව්"],
+      "නැගෙනහිර පළාත": ["ත්‍රිකුණාමලය", "මඩකලපුව", "අම්පාර"],
+      "වයඹ පළාත": ["කුරුණෑගල", "පුත්තලම"],
+      "උතුරු මැද පළාත": ["අනුරාධපුරය", "පොළොන්නරුව"],
+      "ඌව පළාත": ["බදුල්ල", "මොණරාගල"],
+      "සබරගමුව පළාත": ["රත්නපුර", "කෑගල්ල"]
+    };
+
+    const SUBJECT_GROUPS = [
+      { group: "1. සාමාන්‍ය දැනුම හා පුස්තකාල විද්‍යාව", start: 1, end: 10 },
+      { group: "2. දර්ශනය, මනෝවිද්‍යාව හා ආගම", start: 11, end: 20 },
+      { group: "3. සමාජ විද්‍යා, අධ්‍යාපනය හා නීතිය", start: 21, end: 30 },
+      { group: "4. භාෂාව හා වාග් විද්‍යාව", start: 31, end: 40 },
+      { group: "5. සාහිත්‍යය, කලාව හා විචාරය", start: 41, end: 52 },
+      { group: "6. විද්‍යාව, තාක්ෂණය, ඉතිහාසය හා භූගෝලය", start: 53, end: 69 }
+    ];
+
+    const SUBJECT_NAMES = {};
+    SUBJECT_GROUPS.forEach(g => {
+      for (let i = g.start; i <= g.end; i++) {
+        SUBJECT_NAMES[i] = `${i}. ${g.group.split(". ")[1]} — විෂය ${i}`;
+      }
+    });
+    SUBJECT_NAMES[31] = "31. සිංහල භාෂාව හා ව්‍යාකරණ";
+    SUBJECT_NAMES[42] = "42. නවකතා හා කෙටිකතා";
+    SUBJECT_NAMES[58] = "58. ශ්‍රී ලංකා ඉතිහාසය";
+
+    const LIBRARY_COORDS = {
+      "බදුල්ල මහජන පුස්තකාලය": { lat: 6.9934, lng: 81.0550 },
+      "මොණරාගල මහජන පුස්තකාලය": { lat: 6.8721, lng: 81.3507 },
+      "මහනුවර මහජන පුස්තකාලය": { lat: 7.2906, lng: 80.6337 },
+      "කොළඹ මහජන පුස්තකාලය": { lat: 6.9157, lng: 79.8636 },
+      "ගාල්ල මහජන පුස්තකාලය": { lat: 6.0535, lng: 80.2210 },
+      "කුරුණෑගල මහජන පුස්තකාලය": { lat: 7.4863, lng: 80.3647 },
+      "අනුරාධපුර මහජන පුස්තකාලය": { lat: 8.3114, lng: 80.4037 },
+      "රත්නපුර මහජන පුස්තකාලය": { lat: 6.6828, lng: 80.3992 },
+      "යාපනය මහජන පුස්තකාලය": { lat: 9.6615, lng: 80.0255 }
+    };
+
+    const DEFAULT_BOOKS = [
+      {
+        id: "BK-101",
+        title: "මඩොල් දූව",
+        author: "මාර්ටින් වික්‍රමසිංහ",
+        subject_no: 42,
+        province: "ඌව පළාත",
+        district: "බදුල්ල",
+        library: "බදුල්ල මහජන පුස්තකාලය",
+        rack: "A-04 රාක්කය",
+        status: "Available"
+      },
+      {
+        id: "BK-102",
+        title: "ශ්‍රී ලංකා ඉතිහාසය - මූලාශ්‍ර",
+        author: "මහාචාර්ය සෙනරත් පරණවිතාන",
+        subject_no: 58,
+        province: "ඌව පළාත",
+        district: "මොණරාගල",
+        library: "මොණරාගල මහජන පුස්තකාලය",
+        rack: "B-02 රාක්කය",
+        status: "Available"
+      },
+      {
+        id: "BK-103",
+        title: "සිංහල ව්‍යාකරණ විවරණය",
+        author: "මුනිදාස කුමාරතුංග",
+        subject_no: 31,
+        province: "මධ්‍යම පළාත",
+        district: "මහනුවර",
+        library: "මහනුවර මහජන පුස්තකාලය",
+        rack: "C-01 රාක්කය",
+        status: "Checked Out"
+      },
+      {
+        id: "BK-104",
+        title: "විද්‍යා ප්‍රබන්ධ සහ නවීන විද්‍යාව",
+        author: "ආචාර්ය ඒ.ඩී.එස්. ගුණසේකර",
+        subject_no: 53,
+        province: "බස්නාහිර පළාත",
+        district: "කොළඹ",
+        library: "කොළඹ මහජන පුස්තකාලය",
+        rack: "D-07 රාක්කය",
+        status: "Available"
+      }
+    ];
+
+    const STORAGE_KEY = "poth_kawlwa_books_v1";
+    let books = loadBooks();
+    let userCoords = null;
+
+    function loadBooks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_BOOKS];
+    }
+
+    function saveBooks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      updateAdminStats();
+      renderAdminTable();
+    }
+
+    function initSelectors() {
+      const provSel = document.getElementById("provinceSelect");
+      const bProvSel = document.getElementById("bProvince");
+      const subjSel = document.getElementById("subjectSelect");
+
+      Object.keys(PROVINCES_DISTRICTS).forEach(prov => {
+        provSel.add(new Option(prov, prov));
+        bProvSel.add(new Option(prov, prov));
+      });
+
+      populateAllDistricts();
+      syncAdminDistricts();
+
+      for (let i = 1; i <= 69; i++) {
+        subjSel.add(new Option(SUBJECT_NAMES[i] || `විෂය ${i}`, String(i)));
+      }
+
+      buildSubjectModal();
+    }
+
+    function populateAllDistricts() {
+      const distSel = document.getElementById("districtSelect");
+      distSel.innerHTML = '<option value="">සියලුම දිස්ත්‍රික්ක</option>';
+      Object.values(PROVINCES_DISTRICTS).flat().forEach(d => {
+        distSel.add(new Option(d, d));
+      });
+    }
+
+    function handleProvinceChange() {
+      const prov = document.getElementById("provinceSelect").value;
+      const distSel = document.getElementById("districtSelect");
+      distSel.innerHTML = '<option value="">සියලුම දිස්ත්‍රික්ක</option>';
+      const list = prov ? (PROVINCES_DISTRICTS[prov] || []) : Object.values(PROVINCES_DISTRICTS).flat();
+      list.forEach(d => distSel.add(new Option(d, d));
+      handleSearchTrigger();
+    }
+
+    function syncAdminDistricts() {
+      const prov = document.getElementById("bProvince").value;
+      const bDist = document.getElementById("bDistrict");
+      bDist.innerHTML = "";
+      (PROVINCES_DISTRICTS[prov] || []).forEach(d => bDist.add(new Option(d, d)));
+    }
+
+    function hasActiveSearchOrFilter() {
+      const q = document.getElementById("searchInput").value.trim();
+      const prov = document.getElementById("provinceSelect").value;
+      const dist = document.getElementById("districtSelect").value;
+      const subj = document.getElementById("subjectSelect").value;
+      const status = document.getElementById("statusSelect").value;
+      return Boolean(q || prov || dist || subj || status || userCoords);
+    }
+
+    function handleSearchTrigger() {
+      const promptEl = document.getElementById("initialPrompt");
+      const resultsEl = document.getElementById("activeResults");
+
+      if (!hasActiveSearchOrFilter()) {
+        promptEl.style.display = "block";
+        resultsEl.style.display = "none";
+        return;
+      }
+
+      promptEl.style.display = "none";
+      resultsEl.style.display = "block";
+      renderFilteredBooks();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("provinceSelect").value = "";
+      populateAllDistricts();
+      document.getElementById("subjectSelect").value = "";
+      document.getElementById("statusSelect").value = "";
+      userCoords = null;
+      document.getElementById("gpsStatus").textContent = "";
+      handleSearchTrigger();
+    }
+
+    function distanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getLibraryDistance(libName) {
+      if (!userCoords) return null;
+      const coords = LIBRARY_COORDS[libName];
+      if (!coords) return null;
+      return distanceKm(userCoords.lat, userCoords.lng, coords.lat, coords.lng);
+    }
+
+    function renderFilteredBooks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const prov = document.getElementById("provinceSelect").value;
+      const dist = document.getElementById("districtSelect").value;
+      const subj = document.getElementById("subjectSelect").value;
+      const status = document.getElementById("statusSelect").value;
+
+      let filtered = books.filter(b => {
+        const matchQ =
+          !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.library.toLowerCase().includes(q);
+        const matchProv = !prov || b.province === prov;
+        const matchDist = !dist || b.district === dist;
+        const matchSubj = !subj || String(b.subject_no) === String(subj);
+        const matchStatus = !status || b.status === status;
+        return matchQ && matchProv && matchDist && matchSubj && matchStatus;
+      }).map(b => ({ ...b, distKm: getLibraryDistance(b.library) }));
+
+      if (userCoords) {
+        filtered.sort((a, b) => {
+          if (a.distKm === null && b.distKm === null) return 0;
+          if (a.distKm === null) return 1;
+          if (b.distKm === null) return -1;
+          return a.distKm - b.distKm;
+        });
+      }
+
+      document.getElementById("resultsCountText").textContent =
+        `හමු වූ පොත් වාර්තා: ${filtered.length}`;
+
+      const grid = document.getElementById("booksGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="prompt-box" style="grid-column: 1 / -1;">
+            <h3>ගැළපෙන පොත් හමු නොවීය</h3>
+            <p>වෙනත් මූල පදයක් හෝ පෙරහනක් භාවිත කර නැවත උත්සාහ කරන්න.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const isAvail = b.status === "Available";
+        const subjLabel = SUBJECT_NAMES[b.subject_no] || `විෂය ${b.subject_no}`;
+        const distBadge =
+          b.distKm !== null
+            ? `<span class="badge badge-dist">ආසන්න දුර: ~${b.distKm.toFixed(1)} km</span>`
+            : "";
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.library + " " + b.district + " Sri Lanka")}`;
+        const waMsg = encodeURIComponent(`ආයුබෝවන්, "${b.title}" (${b.library}) පොත පිළිබඳ විමසීමට කැමැත්තෙමි.`);
+
+        return `
+          <article class="book-card">
+            <div>
+              <div class="badge-row">
+                <span class="badge badge-subject">${subjLabel}</span>
+                <span class="badge ${isAvail ? "badge-avail" : "badge-out"}">${isAvail ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</span>
+                ${distBadge}
+              </div>
+              <h3 class="book-title">${escapeHtml(b.title)}</h3>
+              <div class="book-author">කතුවරයා: ${escapeHtml(b.author)}</div>
+              <div class="book-meta">
+                <div><strong>පුස්තකාලය:</strong> ${escapeHtml(b.library)}</div>
+                <div><strong>රාක්කය:</strong> ${escapeHtml(b.rack)}</div>
+                <div><strong>ප්‍රදේශය:</strong> ${escapeHtml(b.district)} (${escapeHtml(b.province)})</div>
+              </div>
+            </div>
+            <div class="book-actions">
+              <a class="btn btn-secondary" href="${mapUrl}" target="_blank" rel="noopener">🗺 සිතියම</a>
+              <a class="btn btn-whatsapp" href="https://wa.me/94771264606?text=${waMsg}" target="_blank" rel="noopener">WhatsApp විමසන්න</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function findNearestLibraries() {
+      const statusEl = document.getElementById("gpsStatus");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "ඔබගේ බ්‍රව්සරය GPS සඳහා සහාය නොදක්වයි.";
+        return;
+      }
+      statusEl.textContent = "ඔබගේ ස්ථානය සොයමින් පවතී...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          statusEl.textContent = "GPS ස්ථානය සක්‍රියයි — ළඟම පුස්තකාල පළමුව පෙන්වයි.";
+          handleSearchTrigger();
+        },
+        () => {
+          statusEl.textContent = "GPS අවසරය ලබා දී නොමැත.";
+        }
+      );
+    }
+
+    function buildSubjectModal() {
+      const container = document.getElementById("subjectModalContent");
+      container.innerHTML = SUBJECT_GROUPS.map(g => {
+        let chips = "";
+        for (let i = g.start; i <= g.end; i++) {
+          chips += `<button type="button" class="subj-chip" onclick="selectSubjectFromModal(${i})">${SUBJECT_NAMES[i] || `විෂය ${i}`}</button>`;
+        }
+        return `
+          <div class="cat-group">
+            <div class="cat-heading">${g.group}</div>
+            <div class="subj-list">${chips}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSubjectModal() {
+      document.getElementById("subjectModal").classList.add("open");
+    }
+
+    function closeSubjectModal(e) {
+      if (e.target.id === "subjectModal") {
+        e.currentTarget.classList.remove("open");
+      }
+    }
+
+    function selectSubjectFromModal(num) {
+      document.getElementById("subjectSelect").value = String(num);
+      document.getElementById("subjectModal").classList.remove("open");
+      handleSearchTrigger();
+    }
+
+    function switchView(mode) {
+      const isReader = mode === "reader";
+      document.getElementById("readerView").style.display = isReader ? "block" : "none";
+      document.getElementById("adminView").style.display = isReader ? "none" : "block";
+      document.getElementById("tabReader").classList.toggle("active", isReader);
+      document.getElementById("tabAdmin").classList.toggle("active", !isReader);
+      if (!isReader) {
+        updateAdminStats();
+        renderAdminTable();
+      }
+    }
+
+    function updateAdminStats() {
+      document.getElementById("statTotalBooks").textContent = books.length;
+      document.getElementById("statAvailBooks").textContent = books.filter(b => b.status === "Available").length;
+      const uniqueLibs = new Set(books.map(b => b.library));
+      document.getElementById("statLibraries").textContent = uniqueLibs.size;
+    }
+
+    function showNotice(msg, isOk = true) {
+      const el = document.getElementById("adminNotice");
+      el.textContent = msg;
+      el.className = `notice ${isOk ? "ok" : "err"}`;
+    }
+
+    function handleAddSingleBook(e) {
+      e.preventDefault();
+      const subjNo = parseInt(document.getElementById("bSubject").value, 10);
+      if (isNaN(subjNo) || subjNo < 1 || subjNo > 69) {
+        showNotice("විෂය අංකය 1 සිට 69 දක්වා විය යුතුය.", false);
+        return;
+      }
+      const newBook = {
+        id: "BK-" + Date.now(),
+        title: document.getElementById("bTitle").value.trim(),
+        author: document.getElementById("bAuthor").value.trim(),
+        subject_no: subjNo,
+        province: document.getElementById("bProvince").value,
+        district: document.getElementById("bDistrict").value,
+        library: document.getElementById("bLibrary").value.trim(),
+        rack: document.getElementById("bRack").value.trim(),
+        status: document.getElementById("bStatus").value
+      };
+      books.unshift(newBook);
+      saveBooks();
+      e.target.reset();
+      syncAdminDistricts();
+      showNotice(`"${newBook.title}" පොත සාර්ථකව ඇතුළත් කරන ලදී.`);
+    }
+
+    function downloadCsvTemplate() {
+      const sample = [
+        "title,author,subject_no,province,district,library,rack,status",
+        "ගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,42,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05 රාක්කය,Available"
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "poth-kawlwa-template.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function handleCsvUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const text = e.target.result.replace(/^\uFEFF/, "");
+        const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+        if (lines.length < 2) {
+          showNotice("CSV ගොනුවේ දත්ත පේළි හමු නොවීය.", false);
+          return;
+        }
+        let added = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length < 7) continue;
+          const subj = parseInt(cols[2], 10) || 1;
+          const rawStatus = (cols[7] || "Available").trim();
+          const normStatus = rawStatus.includes("බැහැර") || rawStatus.toLowerCase().includes("out") ? "Checked Out" : "Available";
+          books.unshift({
+            id: "CSV-" + Date.now() + "-" + i,
+            title: cols[0] || "නම සඳහන් නැත",
+            author: cols[1] || "කතුවරයා සඳහන් නැත",
+            subject_no: Math.min(69, Math.max(1, subj)),
+            province: cols[3] || "ඌව පළාත",
+            district: cols[4] || "බදුල්ල",
+            library: cols[5] || "ප්‍රාදේශීය පුස්තකාලය",
+            rack: cols[6] || "A-01",
+            status: normStatus
+          });
+          added++;
+        }
+        saveBooks();
+        showNotice(`CSV ගොනුවෙන් පොත් වාර්තා ${added}ක් සාර්ථකව එක් කරන ලදී.`);
+        event.target.value = "";
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function deleteBook(id) {
+      books = books.filter(b => b.id !== id);
+      saveBooks();
+      showNotice("පොත් වාර්තාව ඉවත් කරන ලදී.");
+    }
+
+    function resetDefaultBooks() {
+      books = [...DEFAULT_BOOKS];
+      saveBooks();
+      showNotice("පෙරනිමි පොත් දත්ත නැවත සකසන ලදී.");
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = books.map(b => `
+        <tr>
+          <td><strong>${escapeHtml(b.title)}</strong></td>
+          <td>${escapeHtml(b.author)}</td>
+          <td>${b.subject_no}</td>
+          <td>${escapeHtml(b.district)}</td>
+          <td>${escapeHtml(b.library)} (${escapeHtml(b.rack)})</td>
+          <td>${b.status === "Available" ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</td>
+          <td><button type="button" class="btn btn-danger-soft" onclick="deleteBook('${b.id}')">ඉවත් කරන්න</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    initSelectors();
+    updateAdminStats();
+    renderAdminTable();
+  </script>
+</body>
+</html>
